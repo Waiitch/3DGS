@@ -1,0 +1,8 @@
+train     d4base /tmp/s3d4base_dopt_train.json 0 1000 --seed 0
+train     d4anc  /tmp/s3d4anc_dopt_train.json  0 1000 --seed 0
+drjohnson d4anc1 /tmp/s3d4anc_dopt_drjohnson.json 0 1000 --seed 1
+drjohnson d4anc2 /tmp/s3d4anc_dopt_drjohnson.json 0 1000 --seed 2
+room      vcor1  /tmp/s3vcor_rand_room.json      0 1000 --seed 1
+drjohnson vcor1  /tmp/s3vcor_rand_drjohnson.json 0 1000 --seed 1
+room      vcor2  /tmp/s3vcor_rand_room.json      0 1000 --seed 2
+drjohnson vcor2  /tmp/s3vcor_rand_drjohnson.json 0 1000 --seed 2

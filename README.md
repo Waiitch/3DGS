@@ -113,6 +113,50 @@ bash suites/extreme_ratios.sh    # 极端压缩率 0.5/0.01 下的选边准则
 - 评测务必在干净环境里跑：若 `PYTHONPATH` 里残留 PUP 的 `diff_gaussian_rasterization`，
   标准渲染器会报 `unexpected keyword argument 'antialiasing'`，指标全 NaN。
 
+## Camera-Free 相机池（阶段二，2026-12）
+
+零 GT 条件下的虚拟相机池构建与自蒸馏。完整记录见
+**[`docs/REPORT-camera-manifold.md`](docs/REPORT-camera-manifold.md) §66–§75**（§一–§六十五 是此前
+「纯 `.ply` 反推相机流形」的完整证伪链）。
+
+一句话结论：**相机池的绝对尺度在零 GT 下仍然不可解**；本阶段拿到的是「建池快 10×」
+与「统一零 GT 定版 `DOPT` + 锚点 0.5」（五场景 +0.184 dB / 四实拍回收率 25.7% / 最差单场景 −0.031），
+距真实相机流程（ArmA 参考上界，跨内参）仍有 0.4–0.7 dB 量级差距。
+
+### 建池流水线（`build_pool_fast.py`，单进程 1.5–3.8 s）
+
+| 阶段 | 文件 | 说明 |
+|---|---|---|
+| 教师属性缓存 | `o2fast.py` + `fastply.py` | 单次 `np.fromfile` 的二进制 PLY 读取，对 `GaussianModel.load_ply` 六个属性**逐位一致**；热缓存 0.12 s |
+| 重力轴 + 前景核心 | `o2pool.gravity_and_core` | 面积加权球面法向直方图 + SH 活跃方向定号 |
+| 环生成 | `o2pool.make_rings` | 5 层水平环 × 36 站 × 3 朝向（已交付基线） |
+| **2D 水平 SDF 等距轮廓环** | `o2pool.sdf_rings` / `gen_sdf_ring_pool.py` | 足迹栅格 → 闭运算填洞 → 外侧 EDT → 等弧长轮廓；`train` +0.546 dB vs `M1` |
+| **室内 `V(x)` 射线走廊** | `o2pool.vfield` / `gen_vcorridor_pool.py` | 批量版 SH 射线三角化（1.7 s/场景）；端点结果**无效**，见 §73.2 |
+| 覆盖度过滤 | `o2pool.coverage_python` | 中心投影；替换成 CUDA 光栅化器在本机慢 5.7× 且端到端 −0.027 dB |
+| **锚点保护 D-最优** | `o2pool.dopt` / `s3_dopt4_pool.py` | 前 50% 预算锁 `M8`，其余惰性贪心；`selected_lazy == selected_brute` 逐位等价 |
+| 自蒸馏 | `ft_virtual_sh.py` | 只训 SH；新增 `--lr-cosine` / `--sh-band` / `--trust-gamma` / `--mine-alpha` / **`--refpsnr-n`**（全部默认关闭） |
+
+### 度量口径（务必区分，见 §74–§75）
+
+| 指标 | 位姿 | 用途 | 能否用于异池臂排序 |
+|---|---|---|---|
+| `ref@pool`（`--refpsnr-n`） | **虚拟**池相机 | 训练侧体检：池是否在监督（废池 step 0 即 120 dB 全白） | ✗ |
+| `ref@fixed`（`armmetrics.py`） | 固定虚拟视角集 | 同池臂横向比较 | **✗**（ρ = −0.18 / −0.67） |
+| `ref-PSNR` + `gt-PSNR`（`refgt_eval.py`） | **真实**数据集 test 位姿 | 检验侧唯一合法排序口径 | — |
+
+### 复现
+
+```bash
+python build_pool_fast.py --scenes room,drjohnson,truck,train --cov-mode python --select-mode lazy
+python s3_dopt4_pool.py  --scenes room,drjohnson,truck,train --anchor-frac 0.5
+bash   suites/s2run.sh truck RAND /tmp/randeq_truck.json 0 1000 --seed 0
+bash   suites/s2_dispatch.sh suites/jobs/jobs_s73a.txt 0 2 3 1   # 4 卡并行
+python refgt_eval.py --scene truck --arms RAND:/path/sh1000.ply
+```
+
+**已知坑（都已写进报告）**：`s2run.sh` 必须显式设 `CUDA_VISIBLE_DEVICES`（否则全部挤 GPU 0）；
+`sh_orient_nms.py` 的 `--slot-sep 0` 在 `lego` 上给出整半球反向的朝向（覆盖率 0），
+`lego` 只能从 `pools/lego_*_pinned.json` 复现。
 ## 许可
 
 研究代码，未附带上游 3DGS / nano-gs 的许可。使用前请遵守相应上游仓库的许可条款。

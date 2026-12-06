@@ -1,0 +1,14 @@
+# Stage 2 round 1: screening of method 1 (trust weighting) and method 2 (mining)
+# columns: scene tag pool gpu steps args...
+truck     trust2   /tmp/randeq_truck.json        0 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+train     trust2   /tmp/randeq_train.json        2 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+room      trust2   /tmp/randeq_room.json         3 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+drjohnson trust2   /tmp/randeq_drjohnson.json    1 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+truck     trust4   /tmp/randeq_truck.json        0 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+train     trust4   /tmp/randeq_train.json        2 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+room      trust4   /tmp/randeq_room.json         3 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+drjohnson trust4   /tmp/randeq_drjohnson.json    1 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+truck     mine100  /tmp/randeq_truck.json        0 1000 --seed 0 --mine-alpha 1.0
+train     mine100  /tmp/randeq_train.json        2 1000 --seed 0 --mine-alpha 1.0
+room      mine100  /tmp/randeq_room.json         3 1000 --seed 0 --mine-alpha 1.0
+drjohnson mine100  /tmp/randeq_drjohnson.json    1 1000 --seed 0 --mine-alpha 1.0

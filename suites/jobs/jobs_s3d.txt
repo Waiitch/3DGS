@@ -1,0 +1,2 @@
+room      vcor   /tmp/s3vcor_rand_room.json      0 1000 --seed 0
+drjohnson vcor   /tmp/s3vcor_rand_drjohnson.json 0 1000 --seed 0

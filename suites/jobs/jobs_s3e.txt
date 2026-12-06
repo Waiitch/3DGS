@@ -1,0 +1,12 @@
+room      d4base /tmp/s3d4base_dopt_room.json      0 1000 --seed 0
+drjohnson d4base /tmp/s3d4base_dopt_drjohnson.json 0 1000 --seed 0
+truck     d4base /tmp/s3d4base_dopt_truck.json     0 1000 --seed 0
+room      d4res  /tmp/s3d4res_dopt_room.json       0 1000 --seed 0
+drjohnson d4res  /tmp/s3d4res_dopt_drjohnson.json  0 1000 --seed 0
+truck     d4res  /tmp/s3d4res_dopt_truck.json      0 1000 --seed 0
+room      d4anc  /tmp/s3d4anc_dopt_room.json       0 1000 --seed 0
+drjohnson d4anc  /tmp/s3d4anc_dopt_drjohnson.json  0 1000 --seed 0
+truck     d4anc  /tmp/s3d4anc_dopt_truck.json      0 1000 --seed 0
+room      d4both /tmp/s3d4both_dopt_room.json      0 1000 --seed 0
+drjohnson d4both /tmp/s3d4both_dopt_drjohnson.json 0 1000 --seed 0
+truck     d4both /tmp/s3d4both_dopt_truck.json     0 1000 --seed 0

@@ -1,0 +1,7 @@
+lego      rep0   /tmp/lego_rep_final_sep0.json  0 1000 --seed 0
+lego      rep1   /tmp/lego_rep_final_sep0.json  0 1000 --seed 1
+lego      rep2   /tmp/lego_rep_final_sep0.json  0 1000 --seed 2
+room      m8ctl0 /tmp/s3m8ctl_rand_room.json    0 1000 --seed 0
+drjohnson m8ctl0 /tmp/s3m8ctl_rand_drjohnson.json 0 1000 --seed 0
+room      m8ctl1 /tmp/s3m8ctl_rand_room.json    0 1000 --seed 1
+drjohnson m8ctl1 /tmp/s3m8ctl_rand_drjohnson.json 0 1000 --seed 1

@@ -1,0 +1,6 @@
+truck     sdf3s1 /tmp/s3sdf_rand_truck.json 0 1000 --seed 1
+train     sdf3s1 /tmp/s3sdf_rand_train.json 0 1000 --seed 1
+truck     sdf3s2 /tmp/s3sdf_rand_truck.json 0 1000 --seed 2
+train     sdf3s2 /tmp/s3sdf_rand_train.json 0 1000 --seed 2
+room      sdf3s1 /tmp/s3sdf_rand_room.json  0 1000 --seed 1
+drjohnson sdf3s1 /tmp/s3sdf_rand_drjohnson.json 0 1000 --seed 1

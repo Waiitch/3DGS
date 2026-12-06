@@ -1,0 +1,3 @@
+train     stack0 /tmp/s3stack_dopt_train.json 0 1000 --seed 0
+train     stack1 /tmp/s3stack_dopt_train.json 0 1000 --seed 1
+train     stack2 /tmp/s3stack_dopt_train.json 0 1000 --seed 2

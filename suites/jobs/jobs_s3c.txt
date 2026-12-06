@@ -1,0 +1,4 @@
+room      sdf3s2 /tmp/s3sdf_rand_room.json      0 1000 --seed 2
+drjohnson sdf3s2 /tmp/s3sdf_rand_drjohnson.json 0 1000 --seed 2
+truck     base_s1 /tmp/randeq_truck.json        0 1000 --seed 1
+train     base_s1 /tmp/randeq_train.json        0 1000 --seed 2

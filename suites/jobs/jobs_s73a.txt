@@ -1,0 +1,6 @@
+room      anc1 /tmp/s3d4anc_dopt_room.json  0 1000 --seed 1
+room      anc2 /tmp/s3d4anc_dopt_room.json  0 1000 --seed 2
+truck     anc1 /tmp/s3d4anc_dopt_truck.json 0 1000 --seed 1
+truck     anc2 /tmp/s3d4anc_dopt_truck.json 0 1000 --seed 2
+train     anc1 /tmp/s3d4anc_dopt_train.json 0 1000 --seed 1
+train     anc2 /tmp/s3d4anc_dopt_train.json 0 1000 --seed 2

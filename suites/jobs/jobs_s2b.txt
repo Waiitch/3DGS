@@ -1,0 +1,8 @@
+# Stage 2 round 1 (retry): only the arms that OOM'd / never ran.
+# gpu column is ignored; the dispatcher assigns one card per slot.
+truck     trust2   /tmp/randeq_truck.json        0 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+room      trust2   /tmp/randeq_room.json         0 1000 --seed 0 --trust-gamma 2 --trust-beta 2
+truck     trust4   /tmp/randeq_truck.json        0 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+room      trust4   /tmp/randeq_room.json         0 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+drjohnson trust4   /tmp/randeq_drjohnson.json    0 1000 --seed 0 --trust-gamma 4 --trust-beta 2
+truck     mine100  /tmp/randeq_truck.json        0 1000 --seed 0 --mine-alpha 1.0
